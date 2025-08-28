@@ -1,0 +1,5 @@
+// Example: Show alert when page loads
+window.onload = function() {
+    console.log("Page loaded!");
+    // You can add more JS here
+}

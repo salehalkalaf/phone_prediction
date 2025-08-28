@@ -1,0 +1,21 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "salehalkalaf",email = "zeutsaleh50@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "flask (>=3.1.2,<4.0.0)",
+    "pandas (>=2.3.2,<3.0.0)",
+    "joblib (>=1.5.2,<2.0.0)",
+    "xgboost (==1.7.6)",
+    "flask-sqlalchemy (>=3.1.1,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

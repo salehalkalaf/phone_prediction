@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Form</title>
+    <style>
+        /* Body styling: dark grey background, center content */
+        body {
+            background-color: #1c1c1c; /* dark grey background */
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            flex-direction: column;
+            padding-top: 50px;
+        }
+
+        /* Main heading */
+        h1 {
+            text-align: center;
+            font-size: 2.4em;
+            font-weight: 600;
+            color: #ff9800; /* orange accent */
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
+        }
+
+        /* Form card styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* center all inputs horizontally */
+            background-color: #2a2a2a; /* dark card for contrast */
+            padding: 40px 30px;
+            margin: 20px auto;
+            max-width: 650px; /* wider form */
+            border-radius: 15px;
+            box-shadow: 0px 8px 30px rgba(0,0,0,0.7);
+            transition: transform 0.2s;
+        }
+
+        form:hover {
+            transform: scale(1.01);
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #cccccc;
+        }
+
+        /* Inputs and select fields */
+        input[type="number"], select {
+            width: 100%;           /* full width of form */
+            max-width: 500px;      /* limit for large screens */
+            padding: 15px 20px;    /* bigger rectangle */
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid #555;
+            background-color: #1f1f1f;
+            color: #f1f1f1;
+            font-size: 18px;       /* bigger text */
+            text-align: center;    /* center text inside input */
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border: 1px solid #ff9800;
+            box-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
+        }
+
+        /* Button styling */
+        button {
+            width: 100%;           /* full width button */
+            max-width: 500px;      /* same width as inputs */
+            padding: 18px;         /* bigger button */
+            margin-top: 20px;
+            border-radius: 12px;
+            border: none;
+            background-color: #ff9800;
+            color: #1c1c1c;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffb74d;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.6);
+        }
+
+        /* Prediction result */
+        h2 {
+            text-align: center;
+            color: #ffd54f;
+            margin-top: 25px;
+            font-size: 1.8em;
+            text-shadow: 0 0 8px rgba(255, 213, 79, 0.7);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 650px) {
+            form {
+                padding: 25px 20px;
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            input[type="number"], select, button {
+                font-size: 16px;
+                padding: 12px 15px;
+            }
+
+            button {
+                font-size: 18px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Predict Your Result</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Battery Power:</label>
+        <input type="number" name="battery_power" required>
+        <label>Blue:</label>
+        <input type="number" name="blue" required>
+        <label>Clock Speed:</label>
+        <input type="number" step="0.1" name="clock_speed" required>
+        <label>Dual Sim:</label>
+        <input type="number" name="dual_sim" required>
+        <label>FC:</label>
+        <input type="number" name="fc" required>
+        <label>Four G:</label>
+        <input type="number" name="four_g" required>
+        <label>Int Memory:</label>
+        <input type="number" name="int_memory" required>
+        <label>Mobile Weight:</label>
+        <input type="number" name="mobile_wt" required>
+        <label>NFC:</label>
+        <input type="number" name="nfc" required>
+        <label>PC:</label>
+        <input type="number" name="pc" required>
+        <label>Pixel Height:</label>
+        <input type="number" name="px_height" required>
+        <label>Pixel Width:</label>
+        <input type="number" name="px_width" required>
+        <label>RAM:</label>
+        <input type="number" name="ram" required>
+        <label>SC Height:</label>
+        <input type="number" name="sc_h" required>
+        <label>SC Width:</label>
+        <input type="number" name="sc_w" required>
+        <label>Talk Time:</label>
+        <input type="number" name="talk_time" required>
+        <label>Three G:</label>
+        <input type="number" name="three_g" required>
+        <label>Touch Screen:</label>
+        <input type="number" name="touch_screen" required>
+        <label>Wifi:</label>
+        <input type="number" name="wifi" required>
+        <label>Screen Area:</label>
+        <input type="number" step="0.1" name="screen_area" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction.prediction_result }}</h2>
+    {% endif %}
+
+</body>
+</html>
